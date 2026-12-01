@@ -57,7 +57,7 @@ class WebsiteZipFormatter extends FormatterBase {
 
       if ($file) {
         $url = Url::fromRoute('website_zip_formatter.print', ['file' => $file->id(), 'path' => '/']);
-        $text = $this->getSetting('link_text') ?: $item->description ?: $file->getFilename();
+        $text = $text = $item->description ?: $this->getSetting('link_text') ?: $file->getFilename();
         $link = Link::fromTextAndUrl($text, $url);
         $elements[$delta] = $link->toRenderable();
       }
